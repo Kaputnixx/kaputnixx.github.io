@@ -3,6 +3,7 @@
 Aufruf:  python -m unittest discover -s tests -v
 """
 
+import json
 import shutil
 import subprocess
 import sys
@@ -107,6 +108,62 @@ class PruefenTest(unittest.TestCase):
         code, ausgabe = self.pruefe()
         self.assertEqual(code, 0, ausgabe)
         self.assertIn("KB groß", ausgabe)
+
+    def aendere_json(self, datei, aenderung):
+        pfad = self.kopie / "inhalt" / datei
+        daten = json.loads(pfad.read_text(encoding="utf-8"))
+        aenderung(daten)
+        pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+
+    def test_uebrige_regeln(self):
+        """Viele Fehler auf einmal (jeder Lauf kopiert alle Bilder), jede Meldung muss einzeln erscheinen."""
+        self.aendere("kontakt.html", "<h1>Kontakt</h1>", '<h1>Kontakt</h1><a href="#gibt-es-nicht">x</a>')
+        self.aendere("css/stil.css", "/* ---------- 1 Grundlagen", '@import "x.css";\n/* ---------- 1 Grundlagen')
+        with open(self.kopie / "js" / "gemeinsam.js", "a", encoding="utf-8") as f:
+            f.write('\nladeJson("inhalt/fehlt.json");\n')
+        self.aendere_json("seite.json", lambda d: d["navigation"][0].update(ziel="weg.html"))
+        self.aendere_json("seiten.json", lambda d: d.update(impressum_voll="ja"))
+
+        def galerien(d):
+            next(g for g in d["galerien"] if g.get("externer_link"))["titelbild"] = "unbekannt"
+            d["galerien"].append({"id": "leer", "titel": "Leer"})
+
+        self.aendere_json("galerien.json", galerien)
+        self.aendere_json("galerien-daten.json", lambda d: d["galerien"]["landschaft"]["bilder"][0].update(alt=" "))
+        (self.kopie / "bilder" / "landschaft" / "01-640.jpg").unlink()
+        self.aendere(".gitignore", "fotos-quelle/", "")
+        code, ausgabe = self.pruefe()
+        self.assertEqual(code, 1)
+        for text in (
+            "#gibt-es-nicht zeigt auf nichts",
+            "@import",
+            "'inhalt/fehlt.json' wird geladen",
+            "Menüziel 'weg.html'",
+            "'impressum_voll' muss",
+            "Titelbild 'unbekannt'",
+            "Galerie 'leer' hat keine Bilder",
+            "01-640.jpg fehlt",
+            "landschaft/01: alt-Text fehlt",
+            "'fotos-quelle/' fehlt",
+        ):
+            with self.subTest(text):
+                self.assertIn(text, ausgabe)
+
+    def test_kaputtes_json(self):
+        (self.kopie / "inhalt" / "galerien.json").write_text("{", encoding="utf-8")
+        code, ausgabe = self.pruefe()
+        self.assertEqual(code, 1)
+        self.assertIn("JSON nicht lesbar", ausgabe)
+
+    def test_originalfoto_im_repo(self):
+        quelle = self.kopie / "fotos-quelle"
+        quelle.mkdir()
+        (quelle / "original.jpg").write_bytes(b"x")
+        for befehl in (["init", "-q"], ["add", "-f", "fotos-quelle/original.jpg"]):
+            subprocess.run(["git", *befehl], cwd=self.kopie, check=True)
+        code, ausgabe = self.pruefe()
+        self.assertEqual(code, 1)
+        self.assertIn("1 Originaldateien sind im Repo", ausgabe)
 
 
 if __name__ == "__main__":

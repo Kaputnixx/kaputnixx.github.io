@@ -513,7 +513,7 @@ body.start .fuss {
   .diashow-unten {
     flex-direction: column;
     align-items: flex-start;
-    padding-bottom: 2.6rem;
+    padding-bottom: 5.2rem; /* die Fußzeile ist hier zweizeilig und liegt darüber */
   }
 
   .steuerung {
