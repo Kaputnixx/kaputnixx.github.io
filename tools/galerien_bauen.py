@@ -347,9 +347,12 @@ def bauen(wurzel: Path, aufraeumen: bool = False, ausgabe=print) -> Zusammenfass
             )
         # veraltete Dateien dieser Galerie entfernen (Bild gelöscht oder umbenannt)
         if ziel.is_dir():
-            for f in ziel.iterdir():
-                if f.is_file() and f.name not in behalten:
-                    f.unlink()
+            weg = [f for f in ziel.iterdir() if f.is_file() and f.name not in behalten]
+            if len(weg) > (len(weg) + len(behalten)) / 4:
+                z.warnungen.append(f"{ordner_pfad.name}: {len(weg)} Webdateien entfernt, übrig sind {len(records)} Bilder. "
+                                   "Fehlen Originale auf diesem Rechner? Zurück geht es mit: git restore bilder inhalt")
+            for f in weg:
+                f.unlink()
         daten[gid] = {"titel": titel, "bilder": records}
         z.galerien += 1
         z.bilder_gesamt += len(records)
@@ -359,7 +362,7 @@ def bauen(wurzel: Path, aufraeumen: bool = False, ausgabe=print) -> Zusammenfass
     if aufraeumen:
         if bilder_ordner.is_dir():
             for p in bilder_ordner.iterdir():
-                if p.is_dir() and p.name not in daten:
+                if p.is_dir() and p.name not in daten and p.name != TITELBILDER:
                     shutil.rmtree(p)
         # Zustand der nicht mehr vorhandenen Bilder verwerfen
     else:

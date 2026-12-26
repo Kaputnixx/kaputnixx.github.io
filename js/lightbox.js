@@ -40,8 +40,10 @@ function baue() {
   teile.zu.addEventListener("click", () => dialog.close());
   teile.zurueck.addEventListener("click", () => zeige(zustand.index - 1));
   teile.weiter.addEventListener("click", () => zeige(zustand.index + 1));
+  let geblaettert = false;
   teile.buehne.addEventListener("click", (e) => {
-    if (!(e.target instanceof HTMLImageElement)) dialog.close(); // Klick neben das Bild schließt
+    if (geblaettert) geblaettert = false; // Ende einer Wischgeste mit der Maus ist kein Klick
+    else if (!aufBild(e)) dialog.close(); // Klick neben das Bild schließt
   });
   dialog.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -58,14 +60,27 @@ function baue() {
   window.visualViewport?.addEventListener("resize", () => { dialog.style.touchAction = gezoomt() ? "auto" : ""; });
 
   let start = null;
-  dialog.addEventListener("pointerdown", (e) => { start = { x: e.clientX, y: e.clientY }; });
+  dialog.addEventListener("pointerdown", (e) => { start = { x: e.clientX, y: e.clientY }; geblaettert = false; });
   dialog.addEventListener("pointerup", (e) => {
     if (!start || gezoomt()) { start = null; return; }
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
     start = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) zeige(zustand.index + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      geblaettert = true;
+      zeige(zustand.index + (dx < 0 ? 1 : -1));
+    }
   });
+}
+
+// Das <img> füllt die ganze Bühne (object-fit: contain); das sichtbare Bild darin ist kleiner.
+function aufBild(e) {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.naturalWidth) return img instanceof HTMLImageElement;
+  const r = img.getBoundingClientRect();
+  const f = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+  return Math.abs(e.clientX - (r.left + r.width / 2)) <= (img.naturalWidth * f) / 2
+    && Math.abs(e.clientY - (r.top + r.height / 2)) <= (img.naturalHeight * f) / 2;
 }
 
 function vorladen(bild) {
