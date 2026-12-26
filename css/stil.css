@@ -662,6 +662,7 @@ html.lb-offen {
 }
 
 .lightbox {
+  touch-action: pan-y pinch-zoom; /* sonst bricht der Browser das Wischen ab */
   position: fixed;
   inset: 0;
   width: 100%;
