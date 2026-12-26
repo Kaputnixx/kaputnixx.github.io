@@ -53,10 +53,14 @@ function baue() {
     zustand.ausloeser?.focus?.();
   });
 
+  // Ins Bild gezoomt: Der Finger verschiebt den Ausschnitt, geblättert wird dann nicht
+  const gezoomt = () => (window.visualViewport?.scale ?? 1) > 1.01;
+  window.visualViewport?.addEventListener("resize", () => { dialog.style.touchAction = gezoomt() ? "auto" : ""; });
+
   let start = null;
   dialog.addEventListener("pointerdown", (e) => { start = { x: e.clientX, y: e.clientY }; });
   dialog.addEventListener("pointerup", (e) => {
-    if (!start) return;
+    if (!start || gezoomt()) { start = null; return; }
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
     start = null;
