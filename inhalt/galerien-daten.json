@@ -621,41 +621,41 @@
         {
           "id": "16",
           "breite": 2200,
-          "hoehe": 1467,
+          "hoehe": 1388,
           "alt": "Foto 16 aus der Galerie Landschaft",
           "unterschrift": "",
           "jpeg": [
             {
               "pfad": "bilder/landschaft/16-640.jpg",
               "breite": 640,
-              "hoehe": 427
+              "hoehe": 404
             },
             {
               "pfad": "bilder/landschaft/16-1280.jpg",
               "breite": 1280,
-              "hoehe": 853
+              "hoehe": 807
             },
             {
               "pfad": "bilder/landschaft/16-2200.jpg",
               "breite": 2200,
-              "hoehe": 1467
+              "hoehe": 1388
             }
           ],
           "webp": [
             {
               "pfad": "bilder/landschaft/16-640.webp",
               "breite": 640,
-              "hoehe": 427
+              "hoehe": 404
             },
             {
               "pfad": "bilder/landschaft/16-1280.webp",
               "breite": 1280,
-              "hoehe": 853
+              "hoehe": 807
             },
             {
               "pfad": "bilder/landschaft/16-2200.webp",
               "breite": 2200,
-              "hoehe": 1467
+              "hoehe": 1388
             }
           ]
         },
@@ -2349,47 +2349,6 @@
               "hoehe": 1200
             }
           ]
-        },
-        {
-          "id": "05",
-          "breite": 2200,
-          "hoehe": 1468,
-          "alt": "Foto 5 aus der Galerie Menschen und Porträt",
-          "unterschrift": "",
-          "jpeg": [
-            {
-              "pfad": "bilder/menschen-und-portraet/05-640.jpg",
-              "breite": 640,
-              "hoehe": 427
-            },
-            {
-              "pfad": "bilder/menschen-und-portraet/05-1280.jpg",
-              "breite": 1280,
-              "hoehe": 854
-            },
-            {
-              "pfad": "bilder/menschen-und-portraet/05-2200.jpg",
-              "breite": 2200,
-              "hoehe": 1468
-            }
-          ],
-          "webp": [
-            {
-              "pfad": "bilder/menschen-und-portraet/05-640.webp",
-              "breite": 640,
-              "hoehe": 427
-            },
-            {
-              "pfad": "bilder/menschen-und-portraet/05-1280.webp",
-              "breite": 1280,
-              "hoehe": 854
-            },
-            {
-              "pfad": "bilder/menschen-und-portraet/05-2200.webp",
-              "breite": 2200,
-              "hoehe": 1468
-            }
-          ]
         }
       ]
     },
@@ -3628,6 +3587,47 @@
               "pfad": "bilder/natur-und-tiere/17-2200.webp",
               "breite": 2200,
               "hoehe": 1650
+            }
+          ]
+        },
+        {
+          "id": "18",
+          "breite": 2200,
+          "hoehe": 1468,
+          "alt": "Foto 18 aus der Galerie Natur und Tiere",
+          "unterschrift": "",
+          "jpeg": [
+            {
+              "pfad": "bilder/natur-und-tiere/18-640.jpg",
+              "breite": 640,
+              "hoehe": 427
+            },
+            {
+              "pfad": "bilder/natur-und-tiere/18-1280.jpg",
+              "breite": 1280,
+              "hoehe": 854
+            },
+            {
+              "pfad": "bilder/natur-und-tiere/18-2200.jpg",
+              "breite": 2200,
+              "hoehe": 1468
+            }
+          ],
+          "webp": [
+            {
+              "pfad": "bilder/natur-und-tiere/18-640.webp",
+              "breite": 640,
+              "hoehe": 427
+            },
+            {
+              "pfad": "bilder/natur-und-tiere/18-1280.webp",
+              "breite": 1280,
+              "hoehe": 854
+            },
+            {
+              "pfad": "bilder/natur-und-tiere/18-2200.webp",
+              "breite": 2200,
+              "hoehe": 1468
             }
           ]
         }
