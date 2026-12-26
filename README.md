@@ -99,12 +99,14 @@ Dann im Browser <http://localhost:8000> öffnen. Beenden mit `Strg + C`.
 ## Hochladen (veröffentlichen)
 
 ```
+git switch -c neue-fotos
 git add bilder inhalt
 git commit -m "Neue Fotos in Landschaft"
-git push
+git push -u origin neue-fotos
+gh pr create --fill
 ```
 
-Gehst du über einen Pull Request, wird er automatisch geprüft (siehe [Prüfungen](#prüfungen)). Sobald der Stand auf `main` ist, veröffentlicht GitHub Pages ihn automatisch nach einer knappen Minute.
+Der Pull Request wird automatisch geprüft (siehe [Prüfungen](#prüfungen)). Sobald der Stand auf `main` ist, veröffentlicht GitHub Pages ihn automatisch nach einer knappen Minute.
 
 Einmalig muss in GitHub unter **Settings → Pages → Source** der Wert **„GitHub Actions“** eingestellt sein (oder per Kommandozeile `gh api -X PUT repos/<Nutzer>/<Repo>/pages -f build_type=workflow`).
 

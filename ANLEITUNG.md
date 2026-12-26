@@ -46,12 +46,16 @@ Dann im Browser <http://localhost:8000> öffnen und die geänderte Stelle prüfe
 
 ```
 python tools/pruefen.py
+git switch -c neue-fotos
 git add bilder inhalt tools css *.html
 git commit -m "Kurz beschreiben, was du geändert hast"
-git push
+git push -u origin neue-fotos
+gh pr create --fill
+gh pr checks --watch
+gh pr merge --squash --delete-branch
 ```
 
-`python tools/pruefen.py` sollte am Ende `0 Fehler` melden (Warnungen sind erlaubt). Nach dem `git push` baut GitHub die Seite von selbst. Unter dem Reiter **Actions** im GitHub-Repo siehst du den Lauf. Ein grüner Haken heißt: online. Bei einem roten Kreuz bleibt die Seite wie sie war, und die Fehlermeldung steht im Lauf.
+`python tools/pruefen.py` sollte am Ende `0 Fehler` melden (Warnungen sind erlaubt). Den letzten Befehl erst eingeben, wenn die Prüfung grün ist: Ein direkter `git push` auf `main` würde ohne Prüfung veröffentlichen. Nach dem Zusammenführen baut GitHub die Seite von selbst. Unter dem Reiter **Actions** im GitHub-Repo siehst du den Lauf. Ein grüner Haken heißt: online. Bei einem roten Kreuz bleibt die Seite wie sie war, und die Fehlermeldung steht im Lauf.
 
 ## 5. Eine Änderung zurücknehmen
 
