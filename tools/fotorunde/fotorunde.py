@@ -27,7 +27,8 @@ import bewertung as fa
 import umwandeln as je
 
 PORTFOLIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fotos-quelle")
-AUSGABE = os.path.join(fa.STANDARD_AUSGABE, "fotorunde")
+# Gespeicherte Auswahl, Vorschaubilder und Bewertungen: nur auf dem PC, steht in .gitignore
+AUSGABE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "fotorunde-ausgabe")
 KANTE = 1600
 MODELL = "ViT-L-14"
 VERSION = "1"            # erhöhen, wenn sich Vorschau oder Bewertung ändert: rechnet dann alles neu

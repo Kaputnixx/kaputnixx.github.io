@@ -28,7 +28,7 @@ from metadaten import metadaten_in_datei  # noqa: E402
 WURZEL = Path(__file__).resolve().parent.parent
 GRENZE_BYTES = 600 * 1024
 MARKER = "[HIER EINTRAGEN"
-NIE_IM_REPO = ("fotos-quelle/", "fotos-bearbeitet/", "bilder/", "inhalt/galerien-daten.json")
+NIE_IM_REPO = ("fotos-quelle/", "fotos-bearbeitet/", "fotorunde-ausgabe/", "bilder/", "inhalt/galerien-daten.json")
 BILD_ENDUNGEN = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 URL = re.compile(r"https?://[^\s\"'`)<>\\]+", re.I)
 CI = os.environ.get("GITHUB_ACTIONS") == "true"

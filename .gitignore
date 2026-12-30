@@ -5,6 +5,9 @@ fotos-quelle/
 # Aus Lightroom exportierte Bilder für die Fotorunde: ebenfalls nie ins Repo
 fotos-bearbeitet/
 
+# Auswahl, Vorschaubilder und Bewertungen der Fotorunde (zeigen Originalfotos und Ordner vom PC): nie ins Repo
+fotorunde-ausgabe/
+
 # Fertige Webbilder und ihre Liste: liegen als Anhang (Release "bilder") auf GitHub, nie im Verlauf.
 # Nur so ist ein gelöschtes Bild dort wirklich weg.
 /bilder/
