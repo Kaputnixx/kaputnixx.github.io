@@ -29,6 +29,7 @@ Eine schnelle, dunkle Foto-Seite aus reinem HTML, CSS und JavaScript. Kein Frame
 | `bilder/` | die fertigen Webbilder (werden vom Werkzeug erzeugt, **nicht** eingecheckt: sie liegen als ZIP-Datei am Release `bilder`, holen mit `bash tools/bilder_holen.sh`) |
 | `fotos-quelle/` | deine Originale – **nur auf deinem Rechner**, nie im Repo |
 | `fotos-bearbeitet/` | aus Lightroom exportierte Bilder für die Fotorunde – ebenfalls **nur auf deinem Rechner** |
+| `fotorunde-ausgabe/` | gespeicherte Auswahl, Vorschaubilder und Bewertungen der Fotorunde – ebenfalls **nur auf deinem Rechner** |
 | `FOTORUNDE.bat`, `tools/fotorunde/` | Bilder aussuchen, übernehmen, ansehen, online stellen (siehe `ANLEITUNG.md`, Schritt 2) |
 | `tools/` | Werkzeuge: Bilder bauen, Prüfungen |
 | `tests/` | Selbsttests der Werkzeuge |

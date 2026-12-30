@@ -13,7 +13,6 @@ from PIL import Image
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")  # Windows: unwichtige Meldung des Modell-Downloads
 warnings.filterwarnings("ignore", message=".*symlinks.*")
 
-STANDARD_AUSGABE = os.path.join(os.path.expanduser("~"), "Projekte", "foto-auswahl-ausgabe")
 
 
 def loesche_rest(pfad):

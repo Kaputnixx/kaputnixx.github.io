@@ -23,7 +23,7 @@ class PruefenTest(unittest.TestCase):
         cls.vorlage = Path(cls._tmp.name) / "vorlage"
         if not (HAUPT / "bilder").is_dir():
             raise unittest.SkipTest("bilder/ fehlt, erst holen: bash tools/bilder_holen.sh")
-        shutil.copytree(HAUPT, cls.vorlage, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", "fotos-quelle", "fotos-bearbeitet"))
+        shutil.copytree(HAUPT, cls.vorlage, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", "fotos-quelle", "fotos-bearbeitet", "fotorunde-ausgabe"))
 
     @classmethod
     def tearDownClass(cls):
