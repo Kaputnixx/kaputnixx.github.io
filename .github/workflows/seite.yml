@@ -1,0 +1,67 @@
+# Veröffentlicht den Repo-Inhalt bei jedem Push auf main mit GitHub Pages.
+# Es wird nichts gebaut: die Seite besteht aus fertigen Dateien. Die Bilder liegen nicht im Repo, sondern als
+# ZIP-Datei am Release "bilder". Die Fotorunde startet diesen Ablauf mit dem Namen der neuen Datei.
+# Einmalig nötig: Settings -> Pages -> Source: "GitHub Actions"
+# (oder per Kommandozeile: gh api -X PUT repos/<Nutzer>/<Repo>/pages -f build_type=workflow).
+name: Seite veröffentlichen
+run-name: "Seite veröffentlichen ${{ inputs.bilder }}"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bilder:
+        description: "Name der Bilder-Datei am Release (leer: die neueste)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # nur für den letzten Schritt: neue Bilder-Datei freigeben
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Repo auschecken
+        uses: actions/checkout@v4
+
+      - name: Bilder holen und Seite prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BILDER: ${{ inputs.bilder }}
+        run: |
+          bash tools/bilder_holen.sh "$BILDER"
+          python3 tools/pruefen.py
+
+      - name: Pages einrichten
+        uses: actions/configure-pages@v5
+
+      - name: Dateien hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      # Neue Bilder heißen bis hierher neu-..., andere Läufe nehmen nur bilder-... Klappt es nicht, holt die Fotorunde es nach.
+      - name: Neue Bilder freigeben
+        if: startsWith(inputs.bilder, 'neu-')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BILDER: ${{ inputs.bilder }}
+        run: |
+          url=$(gh release view bilder --json assets --jq '.assets[] | select(.name == env.BILDER) | .apiUrl')
+          gh api -X PATCH "$url" -f name="bilder-${BILDER#neu-}" --silent

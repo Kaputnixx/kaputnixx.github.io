@@ -1,0 +1,12 @@
+# Zeilenenden immer LF, Dateien UTF-8
+* text=auto eol=lf
+
+# Windows-Startdateien brauchen CRLF
+*.bat text eol=crlf
+
+# Bilder und andere Binärdateien nie umwandeln
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.webp binary
+*.ico  binary

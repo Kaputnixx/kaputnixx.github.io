@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Reihenfolge ändern</title>
+<style>
+body{background:#141414;color:#eee;font:16px system-ui,sans-serif;margin:0 20px 90px}h1{font-size:22px}h2{font-size:18px;margin:28px 0 8px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.k{background:#222;padding:6px;border-radius:6px;border:2px solid transparent;cursor:grab;position:relative}
+.k:first-child{border-color:#5b9}.k.zieht{opacity:.35}.k img{width:100%;height:150px;object-fit:contain;display:block;pointer-events:none}
+.k b{position:absolute;top:10px;left:10px;background:#000b;padding:2px 8px;border-radius:4px}
+.k div{display:flex;gap:4px;margin-top:6px}.k button{flex:1}
+button{background:#333;color:#eee;border:1px solid #555;border-radius:4px;padding:6px 10px;font:inherit;cursor:pointer}button:disabled{opacity:.3;cursor:default}
+#leiste{position:fixed;left:0;right:0;bottom:0;background:#000d;padding:12px 20px;display:flex;gap:16px;align-items:center}#ende{background:#275}
+</style></head><body>
+<h1>Reihenfolge ändern</h1>
+<p>Bild mit der Maus an die neue Stelle ziehen oder die Knöpfe darunter benutzen. Das grün umrandete erste Bild ist auch das Titelbild der Galerie.<br>
+Hier geht noch nichts online, nach „Fertig“ kommt erst die Vorschau.</p>
+<main></main>
+<div id="leiste"><button id="ende">Fertig</button><button id="zurueck">Alles zurücksetzen</button><span id="info"></span></div>
+<script>
+const $=s=>document.querySelector(s),el=(t,o={})=>Object.assign(document.createElement(t),o);let D,zieht=null,geaendert=false;
+function nummern(r){const k=[...r.children];k.forEach((c,i)=>{c.querySelector('b').textContent=i+1;const [a,l,n,z]=c.querySelectorAll('button');a.disabled=l.disabled=i===0;n.disabled=z.disabled=i===k.length-1})}
+function setze(c,vor){const r=c.parentNode;r.insertBefore(c,vor);geaendert=true;$('#info').textContent='';nummern(r)}
+function karte(b){const c=el('div',{className:'k',draggable:true,title:b.datei});c.dataset.k=b.k;
+  const zeile=el('div'),knopf=(t,h,f)=>zeile.append(el('button',{textContent:t,title:h,ariaLabel:h+': '+b.datei,onclick:e=>{f();e.currentTarget.focus()}}));
+  knopf('⇤','an den Anfang',()=>setze(c,c.parentNode.firstChild));knopf('←','ein Bild nach vorn',()=>setze(c,c.previousSibling));
+  knopf('→','ein Bild nach hinten',()=>setze(c,c.nextSibling.nextSibling));knopf('⇥','ans Ende',()=>setze(c,null));
+  c.append(el('img',{src:'bild/'+b.k,alt:b.datei}),el('b'),zeile);
+  c.ondragstart=e=>{zieht=c;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');setTimeout(()=>c.classList.add('zieht'))};
+  c.ondragend=()=>{c.classList.remove('zieht');zieht=null};return c}
+function male(){$('main').replaceChildren();geaendert=false;D.galerien.forEach(([g,t])=>{const r=el('div',{className:'raster'});r.dataset.g=g;
+  r.append(...D.gruppen.flat().filter(b=>b.galerie===g).map(karte));if(!r.children.length)return;
+  r.ondragover=e=>{if(!zieht||zieht.parentNode!==r)return;e.preventDefault();const z=e.target.closest('.k');if(!z||z===zieht)return;
+    const m=z.getBoundingClientRect(),vor=e.clientX<m.left+m.width/2?z:z.nextSibling;if(vor!==zieht&&vor!==zieht.nextSibling)setze(zieht,vor)};
+  r.ondrop=e=>e.preventDefault();$('main').append(el('h2',{textContent:t+' ('+r.children.length+')'}),r);nummern(r)})}
+$('#zurueck').onclick=()=>{male();$('#info').textContent='Alles wieder wie auf der Webseite.'};
+window.onbeforeunload=e=>{if(geaendert)e.preventDefault()};
+$('#ende').onclick=async()=>{document.body.inert=true;const o=Object.fromEntries(D.galerien.map(([g])=>[g,[]]));
+  document.querySelectorAll('.raster').forEach(r=>o[r.dataset.g]=[...r.children].map(c=>c.dataset.k));
+  try{for(const [w,d] of [['ordnung',o],['ende',{}]])if(!(await fetch(w,{method:'POST',body:JSON.stringify(d)})).ok)throw 0}
+  catch{document.body.inert=false;$('#info').textContent='Nicht gespeichert. Ist das schwarze Fenster noch offen?';return}
+  geaendert=false;document.body.inert=false;document.body.replaceChildren(el('h1',{textContent:'Gemerkt. Weiter geht es im schwarzen Fenster, diese Seite kannst du schließen.'}))};
+fetch('daten').then(r=>r.json()).then(d=>{D=d;male()}).catch(()=>{$('main').textContent='Die Bilder ließen sich nicht laden. Bitte neu starten.'});
+</script></body></html>

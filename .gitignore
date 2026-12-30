@@ -1,0 +1,26 @@
+# Originalfotos gehören NIE ins öffentliche Repo
+# (sie enthalten Metadaten wie Standort und sind in voller Größe)
+fotos-quelle/
+
+# Aus Lightroom exportierte Bilder für die Fotorunde: ebenfalls nie ins Repo
+fotos-bearbeitet/
+
+# Fertige Webbilder und ihre Liste: liegen als Anhang (Release "bilder") auf GitHub, nie im Verlauf.
+# Nur so ist ein gelöschtes Bild dort wirklich weg.
+/bilder/
+/inhalt/galerien-daten.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Zwischenordner von tools/bilder_holen.sh
+/.bilder-holen/
