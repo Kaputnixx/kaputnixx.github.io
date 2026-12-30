@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - name: Repo auschecken
         uses: actions/checkout@v4
@@ -51,8 +51,19 @@ jobs:
         with:
           path: .
 
+      # GitHub findet die eben hochgeladenen Dateien manchmal noch nicht (30.12.2026). Dann nach kurzer Pause noch einmal.
       - name: Veröffentlichen
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Kurz warten
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Veröffentlichen, zweiter Versuch
+        id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # Neue Bilder heißen bis hierher neu-..., andere Läufe nehmen nur bilder-... Klappt es nicht, holt die Fotorunde es nach.
